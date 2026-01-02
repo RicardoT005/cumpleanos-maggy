@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Cumpleaños, Maggy</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: radial-gradient(circle at top, #1a001f, #050008);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* BLOQUEO */
+        .lock {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .lock h1 {
+            color: #ff4d8d;
+            text-shadow: 0 0 15px #ff4d8d;
+        }
+
+        .lock input {
+            margin-top: 15px;
+            padding: 12px;
+            width: 80%;
+            border-radius: 25px;
+            border: none;
+            text-align: center;
+            font-size: 1em;
+        }
+
+        .lock button {
+            margin-top: 15px;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 25px;
+            background: linear-gradient(135deg, #ff4d8d, #7f5cff);
+            color: white;
+            font-size: 1em;
+            box-shadow: 0 0 15px #ff4d8d;
+            cursor: pointer;
+        }
+
+        /* TARJETA */
+        .card {
+            display: none;
+            width: 90%;
+            max-width: 420px;
+            background: rgba(0, 0, 0, 0.75);
+            border-radius: 25px;
+            padding: 30px 25px;
+            text-align: center;
+            box-shadow:
+                0 0 20px #ff4d8d,
+                0 0 40px rgba(255, 77, 141, 0.6);
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            color: #ff4d8d;
+            text-shadow: 0 0 15px #ff4d8d;
+        }
+
+        h2 {
+            color: #ffd6e6;
+            font-weight: normal;
+        }
+
+        p {
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        .heart {
+            font-size: 3em;
+            color: #ff4d8d;
+            animation: latido 1.2s infinite;
+            text-shadow: 0 0 20px #ff4d8d;
+        }
+
+        @keyframes latido {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.25); }
+            100% { transform: scale(1); }
+        }
+
+        .btn {
+            margin-top: 20px;
+            padding: 14px 22px;
+            border: none;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #ff4d8d, #7f5cff);
+            color: white;
+            font-size: 1em;
+            box-shadow: 0 0 20px #7f5cff;
+            cursor: pointer;
+        }
+
+        .sorpresa {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 20px;
+            background: rgba(0, 0, 0, 0.85);
+            box-shadow: 0 0 25px #00d4ff;
+            animation: aparecer 0.6s ease;
+        }
+
+        @keyframes aparecer {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        footer {
+            margin-top: 20px;
+            font-size: 0.9em;
+            color: #cccccc;
+        }
+
+        /* FUEGOS ARTIFICIALES */
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            pointer-events: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="lock" id="lock">
+    <h1>Contenido protegido</h1>
+    <p>Este regalo se abrirá el 3 de enero ✨</p>
+    <input type="password" id="password" placeholder="Contraseña">
+    <br>
+    <button onclick="verificar()">Acceder</button>
+</div>
+
+<div class="card" id="card">
+    <div class="heart">❤</div>
+    <h1>Feliz Cumpleaños</h1>
+    <h2>Mi hermosa Maggy</h2>
+
+    <p>
+        Hoy el mundo es más bonito porque tú existes.
+        Aunque no esté contigo físicamente, mi corazón
+        está contigo en cada segundo.
+    </p>
+
+    <p>
+        Margarita, gracias por ser mi alegría,
+        mi paz y mi lugar seguro.
+        Te amo con todo lo que soy.
+    </p>
+
+    <button class="btn" onclick="mostrarSorpresa()">Tu sorpresa ✨</button>
+
+    <div class="sorpresa" id="sorpresa">
+        <p>
+            Prometo amarte, cuidarte y elegirte
+            hoy, mañana y siempre.
+        </p>
+        <p>Feliz cumpleaños, Maggy 💖</p>
+    </div>
+
+    <footer>
+        Con todo mi amor,<br>
+        <strong>Tu novio</strong>
+    </footer>
+</div>
+
+<script>
+    const CLAVE = "57/12/08";
+
+    window.fechaPermitida = function () {
+        const hoy = new Date();
+        const permitida = new Date(2026, 0, 3); // 3 de enero de 2026
+        return hoy >= permitida;
+    };
+
+    window.verificar = function () {
+        const pass = document.getElementById("password").value;
+        if (pass === CLAVE) {
+            abrir();
+        } else {
+            alert("Contraseña incorrecta");
+        }
+    };
+
+    window.abrir = function () {
+        document.getElementById("lock").style.display = "none";
+        document.getElementById("card").style.display = "block";
+        iniciarFuegos();
+    };
+
+    window.mostrarSorpresa = function () {
+        document.getElementById("sorpresa").style.display = "block";
+    };
+
+    if (fechaPermitida()) {
+        abrir();
+    }
+
+    /* FUEGOS ARTIFICIALES */
+    const canvas = document.getElementById("fireworks");
+    const ctx = canvas.getContext("2d");
+
+    function ajustarCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+
+    ajustarCanvas();
+    window.addEventListener("resize", ajustarCanvas);
+
+    function iniciarFuegos() {
+        setInterval(() => {
+            for (let i = 0; i < 40; i++) {
+                ctx.fillStyle = `hsl(${Math.random() * 360},100%,60%)`;
+                ctx.beginPath();
+                ctx.arc(
+                    Math.random() * canvas.width,
+                    Math.random() * canvas.height,
+                    Math.random() * 3 + 1,
+                    0,
+                    Math.PI * 2
+                );
+                ctx.fill();
+            }
+            setTimeout(() => ctx.clearRect(0, 0, canvas.width, canvas.height), 200);
+        }, 800);
+    }
+</script>
+
